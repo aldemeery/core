@@ -1,0 +1,19 @@
+properties:
+    ApiPlatform\Tests\Fixtures\TestBundle\Model\YamlParameter:
+        id:
+            identifier: false
+
+resources:
+    ApiPlatform\Tests\Fixtures\TestBundle\Model\YamlParameter:
+        graphQlOperations: [ ]
+        operations:
+            ApiPlatform\Metadata\GetCollection:
+                uriTemplate: /yaml_parameters
+                provider: ApiPlatform\Tests\Fixtures\TestBundle\State\FakeProvider
+                parameters:
+                    search:
+                        required: true
+                    pattern:
+                        schema:
+                            type: string
+                            pattern: '\d'
