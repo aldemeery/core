@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ApiPlatform\Tests\State\Pagination;
 
+use ApiPlatform\State\Pagination\PaginatorInterface;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -41,6 +42,23 @@ class TraversablePaginatorTest extends TestCase
         self::assertSame($hasNextPage, $paginator->hasNextPage());
 
         self::assertSame($results, iterator_to_array($paginator));
+    }
+
+    public function testIteratesTheGivenObjects(): void
+    {
+        $items = [new \stdClass(), new \stdClass()];
+
+        self::assertSame($items, iterator_to_array(self::paginate($items)));
+    }
+
+    /**
+     * @param list<\stdClass> $items
+     *
+     * @return PaginatorInterface<\stdClass>
+     */
+    private static function paginate(array $items): PaginatorInterface
+    {
+        return new TraversablePaginator(new \ArrayIterator($items), 1., 2., 2.);
     }
 
     public static function initializeProvider(): array
